@@ -1,7 +1,7 @@
 # RNP Bounded-Degree Dynamic Sparse Neural Networks (DSNN)
 
-[![Zenodo Whitepaper DOI](https://img.shields.io/badge/Zenodo_DSNN-10.5281%2Fzenodo.%5BVASE--DSNN--DOI--ID%5D-blue)](https://doi.org/10.5281/zenodo.24506915)
-[![Zenodo RNP Theory DOI](https://img.shields.io/badge/Zenodo_RNP_v2.0.2-10.5281%2Fzenodo.%5BVASE--RNP--DOI--ID%5D-blue)](https://doi.org/10.5281/zenodo.24231255)
+[![Zenodo Whitepaper DOI](https://img.shields.io/badge/Zenodo_DSNN-10.5281%2Fzenodo.%5B24506915ID%5D-blue)](https://doi.org/10.5281/zenodo.24506915)
+[![Zenodo RNP Theory DOI](https://img.shields.io/badge/Zenodo_RNP_v2.0.2-10.5281%2Fzenodo.%524231255ID%5D-blue)](https://doi.org/10.5281/zenodo.24231255)
 [![Zenodo Community](https://img.shields.io/badge/Zenodo-Community_Archive-informational)](https://zenodo.org/communities/rnp-bounded-degree-dsnn)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
