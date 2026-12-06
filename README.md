@@ -26,6 +26,6 @@ This repository provides a PyTorch implementation of an **RNP-guided topology re
 ```text
 .
 ├── cifar10_rnp_paper1_benchmark.py            # PyTorch benchmark comparing Dense, Global-Sparse, and RNP Bounded-Degree layers
-├── cifar10_rnp_paper1_benchmark_outputv1.txt  # Raw execution log & hardware verification metrics
+├── cifar10_rnp_paper1_benchmark_output.txt  # Raw execution log & hardware verification metrics
 ├── requirements.txt                           # Python dependencies
 └── README.md                                  # Project documentation
