@@ -19,6 +19,16 @@ This repository provides a PyTorch implementation of an **RNP-guided topology re
 * **Percolation-Safe Connectivity:** Maintains global graph connectivity above the critical percolation threshold ($u \ge u_c$) without dense fallback layers.
 * **Direct Architectural Relevance:** Applicable to bounded-degree sparse attention / deterministic $\mathcal{O}(k_{\max})$ KV-cache scaling in Large Language Models (LLMs) and navigable small-world graph indexing (HNSW/DiskANN) in vector databases.
 
+## Verified CUDA Benchmark Results (NVIDIA T4 GPU)
+
+Reference benchmark execution on `cuda` (NVIDIA T4, PyTorch, 5 epochs on CIFAR-10; full raw log in [`cifar10_rnp_paper1_benchmark_gpu_t4.txt`](cifar10_rnp_paper1_benchmark_gpu_t4.txt)):
+
+| Model Regime | Active Parameters | Sparsity | Compression | Test Accuracy |
+| :--- | :---: | :---: | :---: | :---: |
+| **Dense Baseline (Unbounded)** | 1,051,136 / 1,051,136 | 0.00% | 1.00× | **73.36%** |
+| **RNP Balanced ($k_{\max} = 1024$)** | 263,674 / 1,051,136 | 74.92% | 3.99× | **71.90%** |
+| **RNP Extreme ($k_{\max} = 32$)** | 8,512 / 1,051,136 | 99.19% | 123.49× | **64.58%** |
+
 ---
 
 ## Repository Structure
@@ -26,6 +36,7 @@ This repository provides a PyTorch implementation of an **RNP-guided topology re
 ```text
 .
 ├── cifar10_rnp_paper1_benchmark.py            # PyTorch benchmark comparing Dense, Global-Sparse, and RNP Bounded-Degree layers
-├── cifar10_rnp_paper1_benchmark_output.txt  # Raw execution log & hardware verification metrics
+├── cifar10_rnp_paper1_benchmark_output.txt   # Raw execution log & hardware verification metrics
+├── cifar10_rnp_paper1_benchmark_gpu_t4.txt.  # Raw execution log colab gpu T4
 ├── requirements.txt                           # Python dependencies
 └── README.md                                  # Project documentation
