@@ -2,7 +2,7 @@
 
 [![Zenodo Whitepaper DOI](https://shields.io)](https://doi.org/10.5281/zenodo.24506915)
 [![Zenodo RNP Theory DOI](https://shields.io)](https://doi.org/10.5281/zenodo.24861562)
-[![Zenodo Community]([https://zenodo.org/communities/rnp-sparse-architectures](https://zenodo.org/communities/rnp-sparse-architectures))
+[![Zenodo Community](https://shields.io)](https://zenodo.org/communities/rnp-sparse-architectures))
 [![License: Apache 2.0 OR AGPL-3.0](https://shields.io)](LICENSE-APACHE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
