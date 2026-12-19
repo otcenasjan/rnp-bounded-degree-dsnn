@@ -29,6 +29,12 @@ Reference benchmark execution on `cuda` (NVIDIA T4, PyTorch, 5 epochs on CIFAR-1
 | **RNP Balanced ($k_{\max} = 1024$)** | 263,674 / 1,051,136 | 74.92% | 3.99× | **71.90%** |
 | **RNP Extreme ($k_{\max} = 32$)** | 8,512 / 1,051,136 | 99.19% | 123.49× | **64.58%** |
 
+## License
+
+This project is dual-licensed under either of the following licenses, at your option:
+* [Apache License, Version 2.0](LICENSE-APACHE)
+* [GNU Affero General Public License v3.0](LICENSE-AGPL)
+
 ---
 
 ## Repository Structure
