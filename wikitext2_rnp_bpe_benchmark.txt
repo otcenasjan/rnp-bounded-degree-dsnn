@@ -1,0 +1,49 @@
+==================================================================================
+WikiText-2 RNP Bounded-Degree BPE Benchmark | Device: cuda
+BLOCK_SIZE=256 | K_MAX=32 | LAYERS=4 | HEADS=4 | EMBD=256
+==================================================================================
+Dataset loaded: train=2,403,644 tokens | val=248,461 tokens | vocab=50257
+
+[1/3 Dense Baseline (Full Causal)] Starting training (mode=dense, k_max=256)...
+  Step  200/2000 | Train Loss: 12.3426 | Val Loss: 11.0972 | Val PPL: 65986.48 | Avg k/token: 128.5 | Time: 72.9s
+  Step  400/2000 | Train Loss: 9.0321 | Val Loss: 8.1252 | Val PPL: 3378.49 | Avg k/token: 128.5 | Time: 145.4s
+  Step  600/2000 | Train Loss: 8.2408 | Val Loss: 7.5695 | Val PPL: 1938.20 | Avg k/token: 128.5 | Time: 217.8s
+  Step  800/2000 | Train Loss: 7.9501 | Val Loss: 7.3260 | Val PPL: 1519.32 | Avg k/token: 128.5 | Time: 290.4s
+  Step 1000/2000 | Train Loss: 7.6550 | Val Loss: 7.1387 | Val PPL: 1259.81 | Avg k/token: 128.5 | Time: 363.0s
+  Step 1200/2000 | Train Loss: 7.3533 | Val Loss: 7.0882 | Val PPL: 1197.78 | Avg k/token: 128.5 | Time: 435.7s
+  Step 1400/2000 | Train Loss: 7.2205 | Val Loss: 6.9858 | Val PPL: 1081.21 | Avg k/token: 128.5 | Time: 508.1s
+  Step 1600/2000 | Train Loss: 7.0101 | Val Loss: 6.8784 | Val PPL: 971.08 | Avg k/token: 128.5 | Time: 580.8s
+  Step 1800/2000 | Train Loss: 6.9774 | Val Loss: 6.8552 | Val PPL: 948.84 | Avg k/token: 128.5 | Time: 653.3s
+  Step 2000/2000 | Train Loss: 6.8436 | Val Loss: 6.7997 | Val PPL: 897.57 | Avg k/token: 128.5 | Time: 726.1s
+
+[2/3 Sliding Window (k_max=32)] Starting training (mode=sliding, k_max=32)...
+  Step  200/2000 | Train Loss: 12.6727 | Val Loss: 11.3637 | Val PPL: 86141.67 | Avg k/token: 30.1 | Time: 72.2s
+  Step  400/2000 | Train Loss: 9.0576 | Val Loss: 8.1418 | Val PPL: 3434.95 | Avg k/token: 30.1 | Time: 144.6s
+  Step  600/2000 | Train Loss: 8.2032 | Val Loss: 7.5224 | Val PPL: 1848.98 | Avg k/token: 30.1 | Time: 217.1s
+  Step  800/2000 | Train Loss: 7.9136 | Val Loss: 7.3023 | Val PPL: 1483.70 | Avg k/token: 30.1 | Time: 289.3s
+  Step 1000/2000 | Train Loss: 7.6489 | Val Loss: 7.1385 | Val PPL: 1259.49 | Avg k/token: 30.1 | Time: 361.6s
+  Step 1200/2000 | Train Loss: 7.3274 | Val Loss: 7.0661 | Val PPL: 1171.53 | Avg k/token: 30.1 | Time: 434.0s
+  Step 1400/2000 | Train Loss: 7.2169 | Val Loss: 6.9670 | Val PPL: 1061.07 | Avg k/token: 30.1 | Time: 506.2s
+  Step 1600/2000 | Train Loss: 7.0044 | Val Loss: 6.8635 | Val PPL: 956.73 | Avg k/token: 30.1 | Time: 578.7s
+  Step 1800/2000 | Train Loss: 6.9648 | Val Loss: 6.8348 | Val PPL: 929.65 | Avg k/token: 30.1 | Time: 651.0s
+  Step 2000/2000 | Train Loss: 6.8162 | Val Loss: 6.7725 | Val PPL: 873.51 | Avg k/token: 30.1 | Time: 723.4s
+
+[3/3 RNP Bounded-Degree (k_max=32)] Starting training (mode=rnp, k_max=32)...
+  Step  200/2000 | Train Loss: 12.4332 | Val Loss: 11.2073 | Val PPL: 73666.54 | Avg k/token: 30.1 | Time: 76.1s
+  Step  400/2000 | Train Loss: 9.0035 | Val Loss: 8.1044 | Val PPL: 3309.06 | Avg k/token: 30.1 | Time: 152.0s
+  Step  600/2000 | Train Loss: 8.2187 | Val Loss: 7.5653 | Val PPL: 1930.04 | Avg k/token: 30.1 | Time: 228.1s
+  Step  800/2000 | Train Loss: 7.9412 | Val Loss: 7.3081 | Val PPL: 1492.37 | Avg k/token: 30.1 | Time: 304.3s
+  Step 1000/2000 | Train Loss: 7.6505 | Val Loss: 7.1382 | Val PPL: 1259.21 | Avg k/token: 30.1 | Time: 380.4s
+  Step 1200/2000 | Train Loss: 7.3260 | Val Loss: 7.0697 | Val PPL: 1175.81 | Avg k/token: 30.1 | Time: 456.5s
+  Step 1400/2000 | Train Loss: 7.1914 | Val Loss: 6.9722 | Val PPL: 1066.54 | Avg k/token: 30.1 | Time: 532.4s
+  Step 1600/2000 | Train Loss: 7.0062 | Val Loss: 6.8794 | Val PPL: 972.00 | Avg k/token: 30.1 | Time: 608.4s
+  Step 1800/2000 | Train Loss: 6.9752 | Val Loss: 6.8582 | Val PPL: 951.63 | Avg k/token: 30.1 | Time: 684.5s
+  Step 2000/2000 | Train Loss: 6.8357 | Val Loss: 6.8010 | Val PPL: 898.72 | Avg k/token: 30.1 | Time: 760.5s
+
+==================================================================================
+ATTENTION REGIME                       | VAL LOSS |  VAL PPL | AVG k/TOK | TIME [s]
+----------------------------------------------------------------------------------
+1/3 Dense Baseline (Full Causal)       |   6.7997 |   897.57 |     128.5 |    726.1
+2/3 Sliding Window (k_max=32)          |   6.7725 |   873.51 |      30.1 |    723.4
+3/3 RNP Bounded-Degree (k_max=32)      |   6.8010 |   898.72 |      30.1 |    760.5
+==================================================================================

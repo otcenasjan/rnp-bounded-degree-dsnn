@@ -1,0 +1,30 @@
+==========================================================================================
+Passkey Retrieval (Needle-in-a-Haystack) RNP Benchmark | Device: cuda
+BLOCK_SIZE=256 | K_MAX=32 | LAYERS=4 | HEADS=4 | EMBD=128
+==========================================================================================
+
+[1/3 Dense Baseline (Full Causal)] Starting Passkey training (mode=dense, k_max=256)...
+  Step  200/800 | Loss: 1.8899 | Digit Acc:  33.28% | Exact 5-Digit Match:   0.00% | Avg k/token: 128.5 | Time: 14.9s
+  Step  400/800 | Loss: 0.0283 | Digit Acc:  99.28% | Exact 5-Digit Match:  96.48% | Avg k/token: 128.5 | Time: 30.4s
+  Step  600/800 | Loss: 0.0167 | Digit Acc:  99.58% | Exact 5-Digit Match:  98.05% | Avg k/token: 128.5 | Time: 46.9s
+  Step  800/800 | Loss: 0.0042 | Digit Acc:  99.88% | Exact 5-Digit Match:  99.38% | Avg k/token: 128.5 | Time: 63.7s
+
+[2/3 Sliding Window (k_max=32)] Starting Passkey training (mode=sliding, k_max=32)...
+  Step  200/800 | Loss: 2.3106 | Digit Acc:  10.22% | Exact 5-Digit Match:   0.00% | Avg k/token: 30.1 | Time: 14.9s
+  Step  400/800 | Loss: 2.3102 | Digit Acc:   9.48% | Exact 5-Digit Match:   0.00% | Avg k/token: 30.1 | Time: 29.6s
+  Step  600/800 | Loss: 2.3128 | Digit Acc:  10.02% | Exact 5-Digit Match:   0.00% | Avg k/token: 30.1 | Time: 44.4s
+  Step  800/800 | Loss: 2.3057 | Digit Acc:   9.92% | Exact 5-Digit Match:   0.00% | Avg k/token: 30.1 | Time: 59.3s
+
+[3/3 RNP Bounded-Degree (k_max=32)] Starting Passkey training (mode=rnp, k_max=32)...
+  Step  200/800 | Loss: 2.0003 | Digit Acc:  28.69% | Exact 5-Digit Match:   0.00% | Avg k/token: 30.1 | Time: 23.1s
+  Step  400/800 | Loss: 0.0238 | Digit Acc:  99.55% | Exact 5-Digit Match:  97.73% | Avg k/token: 30.1 | Time: 46.3s
+  Step  600/800 | Loss: 0.0107 | Digit Acc:  99.80% | Exact 5-Digit Match:  98.98% | Avg k/token: 30.1 | Time: 69.4s
+  Step  800/800 | Loss: 0.0034 | Digit Acc:  99.95% | Exact 5-Digit Match:  99.77% | Avg k/token: 30.1 | Time: 92.6s
+
+==========================================================================================
+ATTENTION REGIME                     |    LOSS | DIGIT ACC | EXACT MATCH | AVG k/TOK | TIME [s]
+------------------------------------------------------------------------------------------
+1/3 Dense Baseline (Full Causal)     |  0.0056 |    99.88% |      99.38% |     128.5 |     64.4
+2/3 Sliding Window (k_max=32)        |  2.3092 |     9.75% |       0.00% |      30.1 |     59.9
+3/3 RNP Bounded-Degree (k_max=32)    |  0.0018 |    99.97% |      99.84% |      30.1 |     94.0
+==========================================================================================
