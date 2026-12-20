@@ -30,6 +30,28 @@ Reference benchmark execution on `cuda` (NVIDIA T4, PyTorch, 5 epochs on CIFAR-1
 | **RNP Balanced ($k_{\max} = 1024$)** | 263,674 / 1,051,136 | 74.92% | 3.99× | **71.90%** |
 | **RNP Extreme ($k_{\max} = 32$)** | 8,512 / 1,051,136 | 99.19% | 123.49× | **64.58%** |
 
+### 2. Long-Range Causal Attention: Passkey Retrieval (Needle-in-a-Haystack)
+
+Evaluates long-distance memory retention across a 256-token sequence (`BLOCK_SIZE=256`, 4 layers, 4 heads, `EMBD=128`, 800 steps on NVIDIA T4 GPU; raw log in [`passkey_rnp_benchmark_gpu_t4.txt`](passkey_rnp_benchmark_gpu_t4.txt)). The secret 5-digit passkey is embedded >210 tokens before the query—strictly beyond the $4 \times 32 = 128$ maximum multi-hop receptive field of Sliding Window Attention:
+
+| Attention Regime | Degree Cap ($k_{\max}$) | Avg Active Keys / Token | Edge Reduction | Digit Accuracy | Exact 5-Digit Match |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Dense Baseline (Full Causal)** | 256 (Unbounded) | 128.5 | 0.0% | 99.88% | 99.38% |
+| **Sliding Window Baseline** | 32 | 30.1 | 76.6% | 9.75% | 0.00% |
+| **RNP Bounded-Degree (Ours)** | **32** | **30.1** | **76.6%** | **99.97%** | **99.84%** |
+
+### 3. Language Modeling Stability: WikiText-2 Subword (GPT-2 BPE)
+
+Evaluates causal language modeling quality on WikiText-2 using GPT-2 BPE subword tokenization (`vocab_size=50,257`, `BLOCK_SIZE=256`, 4 layers, 4 heads, `EMBD=256`, 2,000 steps on NVIDIA T4 GPU; raw log in [`wikitext2_rnp_bpe_benchmark_gpu_t4.txt`](wikitext2_rnp_bpe_benchmark_gpu_t4.txt)). Demonstrates that enforcing a strict per-token degree cap ($k_{\max}=32$) preserves full dense language modeling perplexity:
+
+| Attention Regime | Degree Cap ($k_{\max}$) | Avg Active Keys / Token | Edge Reduction | Validation Loss | Validation Perplexity |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Dense Baseline (Full Causal)** | 256 (Unbounded) | 128.5 | 0.0% | 6.7997 | 897.57 |
+| **Sliding Window Baseline** | 32 | 30.1 | 76.6% | 6.7725 | 873.51 |
+| **RNP Bounded-Degree (Ours)** | **32** | **30.1** | **76.6%** | **6.8010** | **898.72** |
+
+> **Note on Execution Timing:** Reference attention benchmarks use PyTorch dense masking (`masked_fill` + `topk`) to verify exact mathematical equivalence and memory-budget behavior on standard hardware. Custom fused sparse CUDA/Triton kernels realizing $\mathcal{O}(T \cdot k_{\max})$ wall-clock speedup and bounded KV-cache footprint are available for R&D and industrial collaboration.
+
 ## License
 
 This project is dual-licensed under either of the following licenses, at your option:
