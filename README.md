@@ -43,7 +43,13 @@ This project is dual-licensed under either of the following licenses, at your op
 ```text
 .
 ├── cifar10_rnp_paper1_benchmark.py            # PyTorch benchmark comparing Dense, Global-Sparse, and RNP Bounded-Degree layers
-├── cifar10_rnp_paper1_benchmark_output.txt    # Raw execution log & hardware verification metrics
-├── cifar10_rnp_paper1_benchmark_gpu_t4.txt    # Raw execution log colab gpu T4
+├── cifar10_rnp_paper1_benchmark_output.txt    # Raw execution log & hardware verification metrics (CPU/reference)
+├── cifar10_rnp_paper1_benchmark_gpu_t4.txt    # Raw execution log on NVIDIA T4 GPU (CIFAR-10)
+├── passkey_rnp_benchmark.py                   # Long-range Passkey Retrieval (Needle-in-a-Haystack) causal attention benchmark
+├── passkey_rnp_benchmark_gpu_t4.txt           # Raw execution log on NVIDIA T4 GPU (Passkey Retrieval: 99.84% vs 0.00% Sliding Window)
+├── wikitext2_rnp_bpe_benchmark.py             # WikiText-2 subword (GPT-2 BPE) causal attention benchmark under k_max=32 cap
+├── wikitext2_rnp_bpe_benchmark_gpu_t4.txt     # Raw execution log on NVIDIA T4 GPU (WikiText-2 BPE)
+├── LICENSE-APACHE                             # Apache License, Version 2.0
+├── LICENSE-AGPL                               # GNU Affero General Public License v3.0
 ├── requirements.txt                           # Python dependencies
 └── README.md                                  # Project documentation
